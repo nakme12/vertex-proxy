@@ -25,5 +25,10 @@ OUT_FILE="${SA_NAME}.json"
 echo "Creating key $OUT_FILE..."
 gcloud iam service-accounts keys create "$OUT_FILE" --iam-account="$SA_EMAIL" --project="$PROJECT_ID" --quiet
 
-echo "Done! Download in Cloud Shell with:"
-echo "  cloudshell download $OUT_FILE"
+echo "Done!"
+if command -v cloudshell >/dev/null 2>&1; then
+  echo "Downloading $OUT_FILE..."
+  cloudshell download "$OUT_FILE"
+else
+  echo "Saved to $(pwd)/$OUT_FILE"
+fi
