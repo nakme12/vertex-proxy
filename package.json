@@ -1,0 +1,13 @@
+{
+  "name": "vertex-proxy",
+  "version": "1.0.0",
+  "description": "Zero-dependency OpenAI-compatible proxy for Google Cloud Vertex AI using Service Account JSON",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
