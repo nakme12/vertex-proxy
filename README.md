@@ -33,7 +33,10 @@ gcloud run deploy vertex-proxy \
   --set-env-vars GCP_LOCATION=us-central1
 ```
 
-## Direct `gcloud` Call (Without Proxy)
+## Safe Usage & Quota Guidelines
+- **Respect Free Trial Quotas:** Use sequential, rate-limited requests (e.g. `COUNT=10 DELAY_MS=2000 npm run batch`) instead of large parallel bursts to avoid `429` errors or abuse flags.
+- **Legitimate Workloads:** Use real coding, summarization, or document-analysis prompts (e.g. with `google/gemini-2.5-pro`), or host `vertex-proxy` on Cloud Run.
+- **Avoid TOS Violations:** Do not use GCP credits for crypto mining, network scanning, or automated multi-account abuse.
 
 ```bash
 TOKEN=$(gcloud auth print-access-token)
