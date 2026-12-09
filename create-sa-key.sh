@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PROJECT_ID="${1:-${GCP_PROJECT_ID:-}}"
+SA_NAME="${2:-vertex-sa-$(date +%s | tail -c 5)}"
+
+if [ -z "$PROJECT_ID" ]; then
+  echo "Usage: $0 <GCP_PROJECT_ID> [SA_NAME]"
+  exit 1
+fi
+
+SA_EMAIL="${SA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com"
+
+echo "Enabling Vertex AI & Gemini APIs on $PROJECT_ID..."
+gcloud services enable aiplatform.googleapis.com generativelanguage.googleapis.com --project="$PROJECT_ID" --quiet
+
+echo "Creating service account $SA_EMAIL..."
+gcloud iam service-accounts create "$SA_NAME" --display-name="$SA_NAME" --project="$PROJECT_ID" --quiet
+
+echo "Binding roles/aiplatform.user and roles/serviceusage.serviceUsageConsumer..."
+gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="serviceAccount:$SA_EMAIL" --role="roles/aiplatform.user" --quiet
+gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="serviceAccount:$SA_EMAIL" --role="roles/serviceusage.serviceUsageConsumer" --quiet
+
+OUT_FILE="${SA_NAME}.json"
+echo "Creating key $OUT_FILE..."
+gcloud iam service-accounts keys create "$OUT_FILE" --iam-account="$SA_EMAIL" --project="$PROJECT_ID" --quiet
+
+echo "Done! Download in Cloud Shell with:"
+echo "  cloudshell download $OUT_FILE"
