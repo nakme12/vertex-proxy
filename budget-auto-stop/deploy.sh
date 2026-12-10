@@ -17,7 +17,7 @@ echo "Deploying stopBilling Cloud Function (HARD_CAP_INR=26500)..."
 gcloud functions deploy stopBilling \
   --project="$PROJECT_ID" \
   --region=us-central1 \
-  --runtime=nodejs20 \
+  --runtime=nodejs22 \
   --trigger-topic=billing-alerts \
   --entry-point=stopBilling \
   --set-env-vars="GCP_PROJECT=$PROJECT_ID,HARD_CAP_INR=26500" \
