@@ -12,7 +12,7 @@ fi
 SA_EMAIL="${SA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com"
 
 echo "Enabling Vertex AI, Gemini, IAM, and Org Policy APIs on $PROJECT_ID..."
-gcloud services enable aiplatform.googleapis.com generativelanguage.googleapis.com iam.googleapis.com orgpolicy.googleapis.com --project="$PROJECT_ID" --quiet
+gcloud services enable aiplatform.googleapis.com generativelanguage.googleapis.com iam.googleapis.com orgpolicy.googleapis.com cloudresourcemanager.googleapis.com --project="$PROJECT_ID" --quiet
 
 echo "Setting quota project and granting orgpolicy.policyAdmin to active user..."
 ACTIVE_USER=$(gcloud config get-value account 2>/dev/null || true)
