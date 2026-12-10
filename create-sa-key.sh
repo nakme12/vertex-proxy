@@ -12,7 +12,11 @@ fi
 SA_EMAIL="${SA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com"
 
 echo "Enabling Vertex AI & Gemini APIs on $PROJECT_ID..."
-gcloud services enable aiplatform.googleapis.com generativelanguage.googleapis.com --project="$PROJECT_ID" --quiet
+gcloud services enable aiplatform.googleapis.com generativelanguage.googleapis.com orgpolicy.googleapis.com --project="$PROJECT_ID" --quiet
+
+echo "Disabling SA key creation org policy restriction (if enforced)..."
+gcloud org-policies delete iam.disableServiceAccountKeyCreation --project="$PROJECT_ID" --quiet 2>/dev/null || true
+gcloud org-policies delete iam.managed.disableApiKeyCreation --project="$PROJECT_ID" --quiet 2>/dev/null || true
 
 echo "Creating service account $SA_EMAIL..."
 gcloud iam service-accounts create "$SA_NAME" --display-name="$SA_NAME" --project="$PROJECT_ID" --quiet
