@@ -8,7 +8,7 @@ if [ -z "$PROJECT_ID" ]; then
 fi
 
 echo "Enabling Cloud Functions, Pub/Sub, Cloud Build, and Billing APIs..."
-gcloud services enable cloudfunctions.googleapis.com pubsub.googleapis.com cloudbuild.googleapis.com cloudbilling.googleapis.com --project="$PROJECT_ID" --quiet
+gcloud services enable cloudfunctions.googleapis.com pubsub.googleapis.com cloudbuild.googleapis.com cloudbilling.googleapis.com run.googleapis.com eventarc.googleapis.com --project="$PROJECT_ID" --quiet
 
 echo "Creating Pub/Sub topic billing-alerts..."
 gcloud pubsub topics create billing-alerts --project="$PROJECT_ID" --quiet 2>/dev/null || true
