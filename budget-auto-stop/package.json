@@ -1,0 +1,8 @@
+{
+  "name": "budget-auto-stop",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "@google-cloud/billing": "^4.0.0"
+  }
+}
