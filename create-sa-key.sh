@@ -18,7 +18,7 @@ echo "Setting quota project and granting orgpolicy.policyAdmin to active user...
 ACTIVE_USER=$(gcloud config get-value account 2>/dev/null || true)
 gcloud config set billing/quota_project "$PROJECT_ID" --quiet
 if [ -n "$ACTIVE_USER" ]; then
-  gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="user:$ACTIVE_USER" --role="roles/orgpolicy.policyAdmin" --quiet >/dev/null
+  gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="user:$ACTIVE_USER" --role="roles/orgpolicy.policyAdmin" --quiet >/dev/null 2>&1 || true
 fi
 
 echo "Disabling SA/API key creation org policy restrictions..."
