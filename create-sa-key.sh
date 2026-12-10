@@ -17,9 +17,10 @@ gcloud services enable aiplatform.googleapis.com generativelanguage.googleapis.c
 echo "Creating service account $SA_EMAIL..."
 gcloud iam service-accounts create "$SA_NAME" --display-name="$SA_NAME" --project="$PROJECT_ID" --quiet
 
-echo "Binding roles/aiplatform.user and roles/serviceusage.serviceUsageConsumer..."
-gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="serviceAccount:$SA_EMAIL" --role="roles/aiplatform.user" --quiet
+echo "Binding Service Usage Consumer, Service Account User, and Agent Platform Administrator..."
 gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="serviceAccount:$SA_EMAIL" --role="roles/serviceusage.serviceUsageConsumer" --quiet
+gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="serviceAccount:$SA_EMAIL" --role="roles/iam.serviceAccountUser" --quiet
+gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="serviceAccount:$SA_EMAIL" --role="roles/aiplatform.admin" --quiet
 
 OUT_FILE="${SA_NAME}.json"
 echo "Creating key $OUT_FILE..."
