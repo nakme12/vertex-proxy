@@ -11,13 +11,19 @@ fi
 
 SA_EMAIL="${SA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com"
 
-echo "Enabling Vertex AI & Gemini APIs on $PROJECT_ID..."
-gcloud services enable aiplatform.googleapis.com generativelanguage.googleapis.com orgpolicy.googleapis.com --project="$PROJECT_ID" --quiet
+echo "Enabling Vertex AI, Gemini, IAM, and Org Policy APIs on $PROJECT_ID..."
+gcloud services enable aiplatform.googleapis.com generativelanguage.googleapis.com iam.googleapis.com orgpolicy.googleapis.com --project="$PROJECT_ID" --quiet
 
-echo "Disabling SA key creation org policy restriction (if enforced)..."
-gcloud org-policies delete iam.disableServiceAccountKeyCreation --project="$PROJECT_ID" --quiet 2>/dev/null || true
-gcloud org-policies delete iam.managed.disableApiKeyCreation --project="$PROJECT_ID" --quiet 2>/dev/null || true
-gcloud org-policies delete iam.managed.disableServiceAccountApiKeyCreation --project="$PROJECT_ID" --quiet 2>/dev/null || true
+echo "Setting quota project and granting orgpolicy.policyAdmin to active user..."
+ACTIVE_USER=$(gcloud config get-value account 2>/dev/null || true)
+gcloud config set billing/quota_project "$PROJECT_ID" --quiet
+if [ -n "$ACTIVE_USER" ]; then
+  gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="user:$ACTIVE_USER" --role="roles/orgpolicy.policyAdmin" --quiet >/dev/null
+fi
+
+echo "Disabling SA/API key creation org policy restrictions..."
+gcloud org-policies set-policy <(printf "name: projects/%s/policies/iam.disableServiceAccountKeyCreation\nspec:\n  rules:\n  - enforce: false\n" "$PROJECT_ID") --quiet 2>/dev/null || true
+gcloud org-policies set-policy <(printf "name: projects/%s/policies/iam.managed.disableServiceAccountApiKeyCreation\nspec:\n  rules:\n  - enforce: false\n" "$PROJECT_ID") --quiet 2>/dev/null || true
 
 echo "Creating service account $SA_EMAIL..."
 gcloud iam service-accounts create "$SA_NAME" --display-name="$SA_NAME" --project="$PROJECT_ID" --quiet
